@@ -1,4 +1,4 @@
-# AGENTS.md - <project_name>
+# AGENTS.md - _PROJECT_NAME_
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ Short description of the project.
 
 A brief description of the current state of the project
 
-### Goals
+### Goals For The Current Session
 
 The goals of the current coding session.
 
@@ -25,7 +25,7 @@ A list of important dependencies, with versions
 - Lint: `uv run ruff check`
 - Format check .py files: `uv run ruff format --check`
 - Format .py files: `uv run ruff format`
-- run app cli: `uv run eve-auth`
+- run app cli: `uv run _ENTRY_POINT_`
 
 ## Environment
 

@@ -1,5 +1,5 @@
 [project]
-name = "example-project"
+name = "pfmsoft-namespace-project-template"
 version = "0.1.0"
 description = "Template for a new project using namespaces"
 readme = "README.md"
@@ -7,8 +7,19 @@ authors = [{ name = "Chad Lowe", email = "pfmsoft.dev@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = []
 
+# https://packaging.python.org/en/latest/specifications/license-expression/#specification
+license = "MIT"
+# https://packaging.python.org/en/latest/specifications/pyproject-toml/#license-files
+license-files = ["LICENSE"]
+
+[project.urls]
+Documentation = "https://github.com/DonalChilde/pfmsoft-namespace-project-template#readme"
+# Documentation_rtd = "https://esi-link.readthedocs.io"
+Issues = "https://github.com/DonalChilde/pfmsoft-namespace-project-template/issues"
+Source = "https://github.com/DonalChilde/pfmsoft-namespace-project-template"
+
 [project.scripts]
-example = "namespace.example_project:main"
+example = "namespace.example_project.main:main"
 
 [build-system]
 requires = ["uv_build>=0.11.21,<0.12.0"]

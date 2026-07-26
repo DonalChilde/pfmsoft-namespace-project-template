@@ -1,6 +1,6 @@
 """Tests for the example_project namespace package."""
 
-from namespace.example_project import main
+from namespace.example_project.main import main
 
 
 def test_successful_example():
