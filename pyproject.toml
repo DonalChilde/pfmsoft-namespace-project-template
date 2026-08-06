@@ -5,7 +5,10 @@ description = "Template for a new project using namespaces"
 readme = "README.md"
 authors = [{ name = "Chad Lowe", email = "pfmsoft.dev@gmail.com" }]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pydantic-settings>=2.14.2",
+    "typer>=0.27.0",
+]
 
 # https://packaging.python.org/en/latest/specifications/license-expression/#specification
 license = "MIT"
