@@ -11,7 +11,7 @@
 <!--
 release template
 
-## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/_PREVIOUS_TAG_...dev)
+## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/_PREVIOUS_TAG_...dev) _RELEASE_DATE_ISO_
 
 ### Whats Changed in UNRELEASED
 
@@ -32,7 +32,7 @@ _Overview of the changes_
 
 <!-- changelog-begin -->
 
-## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/0.0.0...dev)
+## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/0.0.0...dev) _RELEASE_DATE_ISO_
 
 ### Whats Changed in UNRELEASED
 
