@@ -5,7 +5,11 @@ description = "Template for a new project using namespaces"
 readme = "README.md"
 authors = [{ name = "Chad Lowe", email = "pfmsoft.dev@gmail.com" }]
 requires-python = ">=3.15"
-dependencies = ["pydantic-settings>=2.14.2", "typer>=0.27.0"]
+dependencies = [
+    "pydantic-settings>=2.16.3",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
 
 # https://packaging.python.org/en/latest/specifications/license-expression/#specification
 license = "MIT"
@@ -63,9 +67,9 @@ docstring-code-line-length = 88
 
 [dependency-groups]
 dev = [
-    "mkdocstrings-python>=2.0.5",
-    "pytest>=9.1.1",
+    "mkdocstrings-python>=2.0.11",
+    "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.15.22",
-    "zensical>=0.0.51",
+    "ruff>=0.17.6",
+    "zensical>=0.1.4",
 ]
