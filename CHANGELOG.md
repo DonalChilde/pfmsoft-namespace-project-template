@@ -9,7 +9,7 @@
 -->
 
 <!--
-release template
+release template - do not update
 
 ## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/_PREVIOUS_TAG_...dev) _RELEASE_DATE_ISO_
 
