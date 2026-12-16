@@ -1,13 +1,19 @@
 # # Pinned actions checked on 2026-12-16
 # # This is an example workflow for publishing to PyPI
-# # Update the pypi url before use.
-# name: Publish to PyPI
+# # Update the pypi url before use, and remove noop job as appropriate.
+name: Publish to PyPI
 
-# on:
-#   release:
-#     types: [published]
+on:
+  release:
+    types: [published]
 
-# jobs:
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Noop step
+        run: echo "This is a noop job."
+
 #   build-and-publish:
 #     name: Build and publish Python distribution
 #     runs-on: ubuntu-latest
