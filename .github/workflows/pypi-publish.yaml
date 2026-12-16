@@ -4,6 +4,8 @@
 name: Publish to PyPI
 
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
 
@@ -13,6 +15,61 @@ jobs:
     steps:
       - name: Noop step
         run: echo "This is a noop job."
+  build:
+    name: Build Python distribution
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+      - name: Set up Python
+        run: uv python install
+      - name: Build source and wheel distributions
+        run: uv build
+        
+  publish-to-test-pypi:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/_pfmsoft-namespace-project-template_/
+    permissions:
+      id-token: write # Required for PyPI Trusted Publishing
+    steps:
+    - name: Download all the dists
+      uses: actions/download-artifact@v6
+      with:
+        name: python-package-distributions
+        path: dist/
+    - name: Publish distribution 📦 to TestPyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
+      
+  publish-to-pypi:
+    needs: build
+    if: github.event_name == 'release' && github.event.action == 'published' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/_pfmsoft-namespace-project-template_/
+    permissions:
+      id-token: write # Required for PyPI Trusted Publishing
+    steps:
+    - name: Download all the dists
+      uses: actions/download-artifact@v6
+      with:
+        name: python-package-distributions
+        path: dist/
+    - name: Publish distribution 📦 to PyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
+      
+
 
 #   build-and-publish:
 #     name: Build and publish Python distribution
