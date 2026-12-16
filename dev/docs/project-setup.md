@@ -1,6 +1,14 @@
 # Project Setup from Template
 
-## Edits
+## Instructions
+
+A new project from this template is usually created through github, using this project template to create a new repository.
+
+Ensure github project settings are correct, check
+
+- branch rules - restrict main and dev to update only through PRs, restrict main squashing.
+
+### Edits
 
 - Populate `PROJECT-OVERVIEW.md` with the project description, repository URL,
   architecture, key dependencies, and project-specific commands and entry point.
@@ -10,5 +18,5 @@
 - Fix directory references in .vscode/settings.json
 - fix project name and directory references in pyproject.toml
 - fix project references in `__init__.py`
-- Optional do zensical setup
+- Optional do zensical setup, including generating a `zensical.toml`
 - Optional do pypi setup

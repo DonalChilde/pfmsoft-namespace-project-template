@@ -1,34 +1,32 @@
 # Dev workflow notes
 
-TODO: update for release.sh script, dependency-report.py, zensical docs
-
 ## Feature dev steps
 
 - Ensure dev branch is current!
 - make a feature branch from the dev branch
-- `scriv create` to make a scriv fragment. Update fragment with expected feature details.
 - code the feature.
 - ensure tests are written and pass.
 - update docs.
-- update scriv fragment with ACTUAL changes.
-- merge feature branch to dev
+- Make a PR for the feature branch. ENSURE USING THE DEV AND FEATURE BRANCHES!
+- squash merge feature branch to dev
 
-# Release steps
+## Release steps
 
 - Ensure dev branch is current!
 - Make a release branch from the dev branch
-- Make a PR for the release branch if using GitHub PRs. ENSURE USING THE DEV AND FEATURE BRANCHES!
-- Update the version in pyproject.toml, and in the `__init__.py` file
-- Use `scriv collect` to update changelog. Check and edit as necessary.
-  - Update the Unreleased compare version to latest release tag
-  - Update compare/_previous_version_tag_
-  - Update issues and pull requests as needed
+- Make a PR for the release branch. ENSURE USING THE DEV AND RELEASE BRANCHES!
+- Update the version using `./dev/scripts/bump.sh`
 - ensure tests pass
 - check docs are up to date.
+- Update the changelog by promoting `Unreleased`, make sure to update metadata.
 - Ensure local branch pushed to origin
 - Accept PR, and merge to dev. ENSURE MERGING TO THE CORRECT BRANCH!
-- If not using a PR through Github, merge feature branch into dev.
 - Merge dev into main
-- tag the release using `0.0.0` format `git tag -a <tag_name> -m "Tag message"`
-- push tag to origin with `git push origin <tagname>`
-- make Github Release
+- Make a release branch
+- Make a tag on the release branch with `./dev/scripts/tag.sh`
+- Make a PR for the release branch against main. ENSURE MERGING TO THE CORRECT BRANCH!
+- make Github Release using latest tag.
+
+## Updating Dependencies to current releases
+
+Uses `./dev/scripts/dependency-report.py`
