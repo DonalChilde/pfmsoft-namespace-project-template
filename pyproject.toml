@@ -4,11 +4,8 @@ version = "0.1.0"
 description = "Template for a new project using namespaces"
 readme = "README.md"
 authors = [{ name = "Chad Lowe", email = "pfmsoft.dev@gmail.com" }]
-requires-python = ">=3.14"
-dependencies = [
-    "pydantic-settings>=2.14.2",
-    "typer>=0.27.0",
-]
+requires-python = ">=3.15"
+dependencies = ["pydantic-settings>=2.16.3", "rich>=15.0.0", "typer>=0.29.3"]
 
 # https://packaging.python.org/en/latest/specifications/license-expression/#specification
 license = "MIT"
@@ -25,7 +22,7 @@ Source = "https://github.com/DonalChilde/pfmsoft-namespace-project-template"
 example = "namespace.example_project.main:main"
 
 [build-system]
-requires = ["uv_build>=0.11.21,<0.12.0"]
+requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
 # For a namespaced project
@@ -51,10 +48,8 @@ branch = true
 parallel = true
 
 [tool.ruff.lint]
-select = ["B", "UP", "D", "FIX", "I", "F401"]
-# non-imperative-mood (D401)
-ignore = ["D401", "D101", "D421"]
-# extend-select = ["I"]
+
+extend-select = ["D"]
 
 
 [tool.ruff.lint.pydocstyle]
@@ -66,9 +61,9 @@ docstring-code-line-length = 88
 
 [dependency-groups]
 dev = [
-    "mkdocstrings-python>=2.0.5",
-    "pytest>=9.1.1",
+    "mkdocstrings-python>=2.0.11",
+    "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.15.22",
-    "zensical>=0.0.51",
+    "ruff>=0.17.6",
+    "zensical>=0.1.4",
 ]
