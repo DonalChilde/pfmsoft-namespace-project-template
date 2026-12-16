@@ -1,7 +1,5 @@
 """Application settings for _example_project_."""
 
-# FOO
-
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import NAMESPACE_DNS, uuid5
