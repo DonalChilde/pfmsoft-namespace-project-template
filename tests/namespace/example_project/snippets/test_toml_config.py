@@ -29,7 +29,6 @@ class AppConfig:
 
 def test_load_config_returns_validator_created_object(tmp_path: Path):
     """Load TOML data and return the object created by the validator."""
-
     config_path = tmp_path / "config.toml"
     config_path.write_text('name = "example"\n', encoding="utf-8")
 
@@ -43,7 +42,6 @@ def test_load_config_returns_validator_created_object(tmp_path: Path):
 
 def test_load_config_missing_file_raises_file_not_found(tmp_path: Path):
     """Raise FileNotFoundError when the requested TOML file is absent."""
-
     with pytest.raises(FileNotFoundError):
         toml_config.load_config(
             tmp_path / "missing.toml", lambda raw: AppConfig(raw["name"])

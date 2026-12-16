@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.12"
+# requires-python = ">=3.15"
 # [tool.uv]
 # exclude-newer = "1 week"
 # ///
@@ -21,9 +21,7 @@ import tomllib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal, TypeVar
-
-ConfigT = TypeVar("ConfigT")
+from typing import Any, Literal
 
 
 def filesystem_safe_iso_timestamp(
@@ -45,7 +43,7 @@ def filesystem_safe_iso_timestamp(
     return datetime.now(UTC).isoformat(timespec=timespec).replace(":", "-")
 
 
-def load_config(
+def load_config[ConfigT](
     path: str | Path,
     validator: Callable[[dict[str, Any]], ConfigT],
 ) -> ConfigT:

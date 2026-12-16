@@ -5,11 +5,7 @@ description = "Template for a new project using namespaces"
 readme = "README.md"
 authors = [{ name = "Chad Lowe", email = "pfmsoft.dev@gmail.com" }]
 requires-python = ">=3.15"
-dependencies = [
-    "pydantic-settings>=2.16.3",
-    "rich>=15.0.0",
-    "typer>=0.29.3",
-]
+dependencies = ["pydantic-settings>=2.16.3", "rich>=15.0.0", "typer>=0.29.3"]
 
 # https://packaging.python.org/en/latest/specifications/license-expression/#specification
 license = "MIT"
@@ -52,10 +48,8 @@ branch = true
 parallel = true
 
 [tool.ruff.lint]
-select = ["B", "UP", "D", "FIX", "I", "F401"]
-# non-imperative-mood (D401)
-ignore = ["D401", "D101", "D421"]
-# extend-select = ["I"]
+
+extend-select = ["D"]
 
 
 [tool.ruff.lint.pydocstyle]
