@@ -7,6 +7,9 @@ A new project from this template is usually created through github, using this p
 Ensure github project settings are correct, check
 
 - branch rules - restrict main and dev to update only through PRs, restrict main squashing.
+- Set branch rules for PR-only updates to `dev` and `main`; see
+  [workflow.md](workflow.md) for the complete workflow and protection settings.
+- Require the `CI / checks` workflow check after it has run at least once.
 
 ### Edits
 
