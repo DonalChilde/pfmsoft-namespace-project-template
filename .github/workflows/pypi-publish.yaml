@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: read
-
+  
 jobs:
   # Keep this job enabled when the publishing jobs below are commented out so
   # the template workflow remains valid and has something runnable.
