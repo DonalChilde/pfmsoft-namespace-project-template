@@ -11,7 +11,7 @@ def get_context_settings(ctx: typer.Context) -> ApplicationSettings:
     """Return the host-provided application settings from a Typer context.
 
     The standalone entry point or embedding host must supply a dictionary with
-    an ``ApplicationSettings`` instance under ``SETTINGS_KEY``.
+    an `ApplicationSettings` instance under `SETTINGS_KEY`.
 
     Args:
         ctx: The current command's Typer context.

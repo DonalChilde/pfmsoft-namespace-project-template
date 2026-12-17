@@ -1,4 +1,4 @@
-"""Logging configuration helpers for Eve Auth Manager.
+"""Logging configuration helpers.
 
 Provides the default dictConfig-based logging setup used by the application,
 including console output and rotating file handlers.

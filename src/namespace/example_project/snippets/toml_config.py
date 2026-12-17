@@ -32,13 +32,13 @@ def filesystem_safe_iso_timestamp(
     """Format the current UTC time as a filesystem-safe ISO 8601 timestamp.
 
     Args:
-        timespec: Precision of the timestamp, as accepted by ``datetime.isoformat``.
+        timespec: Precision of the timestamp, as accepted by `datetime.isoformat`.
 
     Returns:
         A UTC ISO 8601 timestamp with colons replaced by hyphens.
 
     Raises:
-        ValueError: If ``timespec`` is not supported by ``datetime.isoformat``.
+        ValueError: If `timespec` is not supported by `datetime.isoformat`.
     """
     return datetime.now(UTC).isoformat(timespec=timespec).replace(":", "-")
 
@@ -55,7 +55,7 @@ def load_config[ConfigT](
             object.
 
     Returns:
-        The config object returned by ``validator``.
+        The config object returned by `validator`.
 
     Raises:
         OSError: If the file cannot be opened or read.

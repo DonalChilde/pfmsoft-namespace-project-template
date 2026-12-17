@@ -1,6 +1,6 @@
 """Example command that reads runtime settings from the host's CLI context.
 
-The standalone entry point supplies settings in ``ctx.obj[SETTINGS_KEY]``. An
+The standalone entry point supplies settings in `ctx.obj[SETTINGS_KEY]`. An
 embedding application must supply the same context object and remains responsible
 for settings and logging initialization.
 """

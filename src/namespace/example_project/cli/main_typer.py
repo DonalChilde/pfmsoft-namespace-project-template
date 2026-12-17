@@ -43,7 +43,7 @@ def default_options(
 ) -> None:
     """Initialize standalone logging and provide settings in Typer context.
 
-    Subcommands receive an object keyed by ``SETTINGS_KEY``. The reusable app
+    Subcommands receive an object keyed by `SETTINGS_KEY`. The reusable app
     does not call this callback, so an embedding host retains ownership of its
     own context and logging configuration.
     """
