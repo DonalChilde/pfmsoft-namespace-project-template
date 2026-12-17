@@ -31,6 +31,8 @@ class ApplicationSettings:
     """The directory where the application stores its data and logs."""
     logging_directory: Path
     """The directory where the application stores its log files."""
+    log_level: str
+    """The logging level for the application."""
 
 
 class ApplicationSettingsPydantic(BaseSettings):
@@ -86,6 +88,7 @@ def _initialize_settings(application_directory: Path) -> ApplicationSettings:
     settings = ApplicationSettings(
         application_directory=application_directory,
         logging_directory=application_directory / "logs",
+        log_level="INFO",
     )
     # Ensure that the application directories exist.
     settings.application_directory.mkdir(parents=True, exist_ok=True)
