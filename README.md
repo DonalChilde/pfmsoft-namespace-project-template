@@ -7,3 +7,5 @@ environment or `.env` setting. Without the option, the configured default is use
 ```shell
 example --application-directory ./app-data format-json --from input.json
 ```
+
+Run `example --version` to display the installed version.

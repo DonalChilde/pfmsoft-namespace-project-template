@@ -14,6 +14,13 @@ from namespace.example_project.settings import SETTINGS_KEY, get_settings
 logger = logging.getLogger(__name__)
 
 
+def _show_version(value: bool) -> None:
+    """Print the version and exit before application initialization."""
+    if value:
+        typer.echo(f"{__app_name__} {__version__}")
+        raise typer.Exit()
+
+
 def default_options(
     ctx: typer.Context,
     application_directory: Annotated[
@@ -24,6 +31,15 @@ def default_options(
             help="Application data and log directory (created if needed).",
         ),
     ] = None,
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_show_version,
+            is_eager=True,
+            help="Show the version and exit.",
+        ),
+    ] = False,
 ) -> None:
     """Initialize standalone logging and provide settings in Typer context.
 
