@@ -1,0 +1,9 @@
+# Application configuration. On first startup, this template is copied to
+# config.toml in the application directory. Edit that copy to change settings.
+#
+# Minimum root logging level, in uppercase:
+# DEBUG, INFO, WARNING, ERROR, or CRITICAL. Default: INFO.
+# Output handlers have their own thresholds: INFO for the info log, WARNING
+# for the warning log, and CRITICAL for the console. Choosing DEBUG does not
+# enable DEBUG output with the default handlers.
+log_level = "INFO"
