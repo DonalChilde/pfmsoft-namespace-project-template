@@ -1,0 +1,33 @@
+"""Standalone command-line entry point."""
+
+import logging
+
+import typer
+
+from namespace.example_project import __app_name__, __version__
+from namespace.example_project.cli import app as main_app
+from namespace.example_project.logging_config import setup_logging
+from namespace.example_project.settings import SETTINGS_KEY, get_settings
+
+logger = logging.getLogger(__name__)
+
+
+def default_options(ctx: typer.Context) -> None:
+    """Initialize standalone logging and provide settings in Typer context.
+
+    Subcommands receive an object keyed by ``SETTINGS_KEY``. The reusable app
+    does not call this callback, so an embedding host retains ownership of its
+    own context and logging configuration.
+    """
+    settings = get_settings()
+    setup_logging(log_dir=settings.logging_directory)
+    logger.info("Starting %s v%s", __app_name__, __version__)
+    ctx.obj = {SETTINGS_KEY: settings}
+
+
+app = typer.Typer(
+    no_args_is_help=True,
+    callback=default_options,
+    help="Example project commands.",
+)
+app.add_typer(main_app)

@@ -19,7 +19,7 @@ Issues = "https://github.com/DonalChilde/pfmsoft-namespace-project-template/issu
 Source = "https://github.com/DonalChilde/pfmsoft-namespace-project-template"
 
 [project.scripts]
-example = "namespace.example_project.main:main"
+example = "namespace.example_project.cli.main_typer:app"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
