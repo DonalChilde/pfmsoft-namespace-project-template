@@ -21,6 +21,8 @@ provides additional guidance and examples rather than replacing their rules.
   Do not invent sections or repeat information that is obvious from the signature.
 - Prefer precise, concise language. Distinguish guaranteed behavior from
   implementation details and avoid promises the code does not make.
+- Use single backticks for inline code in docstrings and Markdown documentation.
+  Use a longer backtick delimiter when the code itself contains a backtick.
 - Update affected docstrings and related documentation when behavior changes.
   Do not document planned or imagined behavior as if it already exists.
 
@@ -39,6 +41,31 @@ provides additional guidance and examples rather than replacing their rules.
    focused tests and lint checks.
 
 ## Examples
+
+Summarize a module's responsibility, rather than listing everything it contains:
+
+```python
+"""Helpers for normalizing case-insensitive user identifiers."""
+```
+
+For a class, describe the purpose and any attributes that need explanation:
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(slots=True, kw_only=True)
+class RetryPolicy:
+    """Describe retry limits for an operation.
+
+    Attributes:
+        max_attempts: Maximum number of attempts, including the first.
+        delay_seconds: Delay between attempts, in seconds.
+    """
+
+    max_attempts: int
+    delay_seconds: float
+```
 
 A short docstring is enough when the signature and name make the contract clear:
 
