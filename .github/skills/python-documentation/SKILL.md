@@ -21,8 +21,9 @@ provides additional guidance and examples rather than replacing their rules.
   Do not invent sections or repeat information that is obvious from the signature.
 - Prefer precise, concise language. Distinguish guaranteed behavior from
   implementation details and avoid promises the code does not make.
-- Use single backticks for inline code in docstrings and Markdown documentation.
-  Use a longer backtick delimiter when the code itself contains a backtick.
+- Use Markdown, not reStructuredText, for documentation markup, including
+  inside Google-style docstrings. Use single backticks for inline code; use a
+  longer backtick delimiter when the code itself contains a backtick.
 - Update affected docstrings and related documentation when behavior changes.
   Do not document planned or imagined behavior as if it already exists.
 
