@@ -3,6 +3,7 @@
 import os
 import tomllib
 from dataclasses import dataclass
+from importlib.resources import files
 from pathlib import Path
 from typing import Any, Literal
 from uuid import NAMESPACE_DNS, uuid5
@@ -29,7 +30,7 @@ ENV_PREFIX = __app_name__.replace(".", "_").replace("-", "_").upper() + "_"
 SETTINGS_KEY = ENV_PREFIX + "SETTINGS"
 APPLICATION_DIRECTORY_ENV = ENV_PREFIX + "APPLICATION_DIRECTORY"
 CONFIG_FILENAME = "config.toml"
-DEFAULT_CONFIG_CONTENT = 'log_level = "INFO"\n'
+DEFAULT_CONFIG_RESOURCE = "default_config.toml"
 
 type LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 
@@ -70,7 +71,7 @@ def get_settings(
     ``<APP_NAME>_APPLICATION_DIRECTORY`` environment value, or the platform
     default, in that order. Dotenv files are consulted for that one environment
     value only. User configuration is read from ``config.toml`` in the selected
-    application directory. A missing file is represented by schema defaults.
+    application directory. A missing file is represented by the packaged default.
 
     Args:
         application_directory: Optional explicit application directory. This
@@ -80,8 +81,8 @@ def get_settings(
         Validated runtime settings with no filesystem mutations.
 
     Raises:
-        SettingsError: If the application directory or configuration file cannot
-            be read, parsed, or validated.
+        SettingsError: If the application directory or configuration cannot be
+            read, parsed, or validated.
     """
     selected_directory = application_directory or _get_application_directory()
     resolved_directory = _resolve_application_directory(selected_directory)
@@ -116,12 +117,14 @@ def initialize_settings(settings: ApplicationSettings) -> ApplicationSettings:
         ) from error
 
     config_path = settings.application_directory / CONFIG_FILENAME
-    try:
-        initialize_config(config_path, DEFAULT_CONFIG_CONTENT)
-    except OSError as error:
-        raise SettingsError(
-            f"Unable to initialize configuration file '{config_path}': {error}"
-        ) from error
+    if not config_path.exists():
+        default_content, _ = _load_default_config()
+        try:
+            initialize_config(config_path, default_content)
+        except OSError as error:
+            raise SettingsError(
+                f"Unable to initialize configuration file '{config_path}': {error}"
+            ) from error
 
     initialized_settings = get_settings(settings.application_directory)
     try:
@@ -165,9 +168,10 @@ def _resolve_application_directory(application_directory: Path) -> Path:
 
 
 def _load_application_config(config_path: Path) -> ApplicationConfig:
-    """Load existing TOML configuration or return schema defaults."""
+    """Load existing TOML configuration or the packaged default."""
     if not config_path.exists():
-        return ApplicationConfig()
+        _, config = _load_default_config()
+        return config
 
     try:
         return load_config(config_path, _validate_config)
@@ -182,6 +186,26 @@ def _load_application_config(config_path: Path) -> ApplicationConfig:
     except OSError as error:
         raise SettingsError(
             f"Unable to read configuration file '{config_path}': {error}"
+        ) from error
+
+
+def _load_default_config() -> tuple[str, ApplicationConfig]:
+    """Read and validate the packaged default configuration."""
+    try:
+        content = (
+            files("pfmsoft.example_project")
+            .joinpath(DEFAULT_CONFIG_RESOURCE)
+            .read_text(encoding="utf-8")
+        )
+        return content, _validate_config(tomllib.loads(content))
+    except (
+        OSError,
+        UnicodeError,
+        tomllib.TOMLDecodeError,
+        msgspec.ValidationError,
+    ) as error:
+        raise SettingsError(
+            f"Unable to load default configuration '{DEFAULT_CONFIG_RESOURCE}': {error}"
         ) from error
 
 

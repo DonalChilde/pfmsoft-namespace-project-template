@@ -1,15 +1,111 @@
 """Tests for application settings and user configuration."""
 
+from importlib.resources import files
 from pathlib import Path
 
 import pytest
 
+from pfmsoft.example_project import settings as settings_module
 from pfmsoft.example_project.settings import (
     ENV_PREFIX,
     SettingsError,
     get_settings,
     initialize_settings,
 )
+
+
+def test_missing_config_uses_packaged_default_for_inspection_and_initialization(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Use the package resource for both inspection and file initialization."""
+    resource_dir = tmp_path / "resources"
+    resource_dir.mkdir()
+    content = '# Packaged example.\nlog_level = "WARNING"\n'
+    (resource_dir / "default_config.toml").write_text(content, encoding="utf-8")
+    monkeypatch.setattr(settings_module, "files", lambda _package: resource_dir)
+    application_directory = tmp_path / "application"
+
+    inspected = get_settings(application_directory)
+
+    assert inspected.log_level == "WARNING"
+    assert not application_directory.exists()
+    initialized = initialize_settings(inspected)
+    assert initialized.log_level == "WARNING"
+    assert (application_directory / "config.toml").read_text(
+        encoding="utf-8"
+    ) == content
+
+
+def test_missing_packaged_default_reports_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Report a missing package resource instead of using silent defaults."""
+    monkeypatch.setattr(settings_module, "files", lambda _package: tmp_path)
+
+    with pytest.raises(SettingsError, match="default configuration"):
+        get_settings(tmp_path / "application")
+
+
+def test_invalid_packaged_default_reports_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Reject invalid packaged defaults before creating an application config."""
+    (tmp_path / "default_config.toml").write_text(
+        'log_level = "INVALID"\n', encoding="utf-8"
+    )
+    monkeypatch.setattr(settings_module, "files", lambda _package: tmp_path)
+    application_directory = tmp_path / "application"
+
+    with pytest.raises(SettingsError, match="default configuration"):
+        get_settings(application_directory)
+
+    assert not application_directory.exists()
+
+
+def test_initialize_rejects_packaged_default_changed_after_inspection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Do not write a default that became invalid after settings inspection."""
+    resource_dir = tmp_path / "resources"
+    resource_dir.mkdir()
+    resource = resource_dir / "default_config.toml"
+    resource.write_text('log_level = "INFO"\n', encoding="utf-8")
+    monkeypatch.setattr(settings_module, "files", lambda _package: resource_dir)
+    application_directory = tmp_path / "application"
+    inspected = get_settings(application_directory)
+    resource.write_text('log_level = "INVALID"\n', encoding="utf-8")
+
+    with pytest.raises(SettingsError, match="default configuration"):
+        initialize_settings(inspected)
+
+    assert not (application_directory / "config.toml").exists()
+
+
+def test_existing_config_does_not_require_packaged_default(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Preserve existing configuration even if the packaged default is unavailable."""
+    application_directory = tmp_path / "application"
+    application_directory.mkdir()
+    config = application_directory / "config.toml"
+    content = 'log_level = "DEBUG"\n'
+    config.write_text(content, encoding="utf-8")
+    monkeypatch.setattr(settings_module, "files", lambda _package: tmp_path)
+
+    initialized = initialize_settings(get_settings(application_directory))
+
+    assert initialized.log_level == "DEBUG"
+    assert config.read_text(encoding="utf-8") == content
+
+
+def test_packaged_defaults_match_schema_defaults(tmp_path: Path) -> None:
+    """Keep the bundled example and missing-field schema defaults consistent."""
+    defaults = get_settings(tmp_path / "new")
+    existing = tmp_path / "existing"
+    existing.mkdir()
+    (existing / "config.toml").write_text("", encoding="utf-8")
+
+    assert get_settings(existing).log_level == defaults.log_level
 
 
 def test_get_settings_returns_defaults_without_creating_files(tmp_path: Path) -> None:
@@ -32,9 +128,11 @@ def test_initialize_settings_creates_application_files(tmp_path: Path) -> None:
     initialized_settings = initialize_settings(inspected_settings)
 
     assert initialized_settings == inspected_settings
-    assert (application_directory / "config.toml").read_text(
-        encoding="utf-8"
-    ) == 'log_level = "INFO"\n'
+    assert (application_directory / "config.toml").read_text(encoding="utf-8") == (
+        files("pfmsoft.example_project")
+        .joinpath("default_config.toml")
+        .read_text(encoding="utf-8")
+    )
     assert initialized_settings.logging_directory.is_dir()
 
 

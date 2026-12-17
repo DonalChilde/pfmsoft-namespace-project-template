@@ -15,7 +15,9 @@ settings belong in `config.toml` in the selected application directory. The CLI
 creates both the directory and a default config file when they do not exist.
 Application code should call `get_settings()` to inspect and validate settings
 without filesystem changes, then explicitly call `initialize_settings(settings)`
-before starting application services.
+before starting application services. When no user config exists, both use the
+packaged `default_config.toml` next to `settings.py`; initialization copies its
+contents to the application directory.
 
 ```shell
 example --application-directory ./app-data format-json --from input.json
@@ -34,6 +36,8 @@ the user's existing config is not replaced.
 Projects derived from this template should keep reusable TOML file helpers in the
 snippet module. App-specific schemas, defaults, validation, config-to-runtime
 mapping, and the inspection/initialization boundary belong in `settings.py`.
+Update the packaged default config and schema defaults together when adding or
+changing settings.
 
 Run `example --version` to display the installed version.
 
