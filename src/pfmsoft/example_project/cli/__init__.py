@@ -2,8 +2,8 @@
 
 import typer
 
-from namespace.example_project.cli.format_json import app as format_json_app
-from namespace.example_project.cli.print_settings import app as print_settings_app
+from pfmsoft.example_project.cli.format_json import app as format_json_app
+from pfmsoft.example_project.cli.print_settings import app as print_settings_app
 
 app = typer.Typer(
     help="Commands for the example project.",

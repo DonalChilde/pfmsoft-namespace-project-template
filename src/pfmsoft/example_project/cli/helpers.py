@@ -4,7 +4,7 @@ from typing import Any, cast
 
 import typer
 
-from namespace.example_project.settings import SETTINGS_KEY, ApplicationSettings
+from pfmsoft.example_project.settings import SETTINGS_KEY, ApplicationSettings
 
 
 def get_context_settings(ctx: typer.Context) -> ApplicationSettings:

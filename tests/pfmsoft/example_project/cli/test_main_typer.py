@@ -6,8 +6,8 @@ from unittest.mock import Mock
 import pytest
 from typer.testing import CliRunner
 
-from namespace.example_project.cli import main_typer
-from namespace.example_project.settings import (
+from pfmsoft.example_project.cli import main_typer
+from pfmsoft.example_project.settings import (
     ENV_PREFIX,
     ApplicationSettings,
     get_settings,

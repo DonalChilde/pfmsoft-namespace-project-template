@@ -17,7 +17,8 @@ Ensure github project settings are correct, check
   architecture, key dependencies, and project-specific commands and entry point.
 - Review `AGENTS.md` and adapt the general instructions if the project needs
   different conventions.
-- Rename src and test package directories
+- Rename the `example_project` package under `src/pfmsoft` and
+  `tests/pfmsoft`; the `pfmsoft` namespace is already configured.
 - Fix directory references in .vscode/settings.json
 - fix project name and directory references in pyproject.toml
 - fix project references in `__init__.py`

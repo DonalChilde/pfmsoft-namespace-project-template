@@ -6,10 +6,10 @@ from typing import Annotated
 
 import typer
 
-from namespace.example_project import __app_name__, __version__
-from namespace.example_project.cli import app as main_app
-from namespace.example_project.logging_config import setup_logging
-from namespace.example_project.settings import SETTINGS_KEY, get_settings
+from pfmsoft.example_project import __app_name__, __version__
+from pfmsoft.example_project.cli import app as main_app
+from pfmsoft.example_project.logging_config import setup_logging
+from pfmsoft.example_project.settings import SETTINGS_KEY, get_settings
 
 logger = logging.getLogger(__name__)
 

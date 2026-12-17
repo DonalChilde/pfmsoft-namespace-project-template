@@ -9,7 +9,7 @@ from uuid import NAMESPACE_DNS, uuid5
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typer import get_app_dir
 
-from namespace.example_project import (
+from pfmsoft.example_project import (
     __app_name__,
     __url__,
     __version__,

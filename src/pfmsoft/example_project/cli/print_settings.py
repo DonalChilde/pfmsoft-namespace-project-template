@@ -7,7 +7,7 @@ for settings and logging initialization.
 
 import typer
 
-from namespace.example_project.cli.helpers import get_context_settings
+from pfmsoft.example_project.cli.helpers import get_context_settings
 
 app = typer.Typer(no_args_is_help=True)
 

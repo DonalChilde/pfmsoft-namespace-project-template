@@ -4,7 +4,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from namespace.example_project.cli import app
+from pfmsoft.example_project.cli import app
 
 runner = CliRunner()
 

@@ -14,7 +14,7 @@ import sys
 
 import pytest
 
-from namespace.example_project.snippets.user_agent import (
+from pfmsoft.example_project.snippets.user_agent import (
     HostIdentity,
     build_user_agent,
 )

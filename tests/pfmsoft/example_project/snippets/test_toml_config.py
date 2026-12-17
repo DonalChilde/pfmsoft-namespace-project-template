@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from namespace.example_project.snippets import toml_config
+from pfmsoft.example_project.snippets import toml_config
 
 
 @dataclass

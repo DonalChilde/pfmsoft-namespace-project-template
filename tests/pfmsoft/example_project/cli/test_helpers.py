@@ -6,8 +6,8 @@ import click
 import pytest
 import typer
 
-from namespace.example_project.cli.helpers import get_context_settings
-from namespace.example_project.settings import SETTINGS_KEY, ApplicationSettings
+from pfmsoft.example_project.cli.helpers import get_context_settings
+from pfmsoft.example_project.settings import SETTINGS_KEY, ApplicationSettings
 
 
 def test_get_context_settings_returns_host_settings(tmp_path: Path) -> None:
