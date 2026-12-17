@@ -4,8 +4,8 @@
   "python.testing.pytestEnabled": true,
   "python.testing.cwd": "${workspaceFolder}",
   "python.testing.pytestArgs": [
-    "tests/namespace/example_project",
-    "--cov=src/namespace/example_project",
+    "tests/pfmsoft/example_project",
+    "--cov=src/pfmsoft/example_project",
     "--cov-report=term-missing",
     "--cov-report=xml:coverage.xml"
   ],
