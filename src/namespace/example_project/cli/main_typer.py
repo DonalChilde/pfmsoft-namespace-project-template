@@ -1,6 +1,8 @@
 """Standalone command-line entry point."""
 
 import logging
+from pathlib import Path
+from typing import Annotated
 
 import typer
 
@@ -12,14 +14,24 @@ from namespace.example_project.settings import SETTINGS_KEY, get_settings
 logger = logging.getLogger(__name__)
 
 
-def default_options(ctx: typer.Context) -> None:
+def default_options(
+    ctx: typer.Context,
+    application_directory: Annotated[
+        Path | None,
+        typer.Option(
+            "--application-directory",
+            file_okay=False,
+            help="Application data and log directory (created if needed).",
+        ),
+    ] = None,
+) -> None:
     """Initialize standalone logging and provide settings in Typer context.
 
     Subcommands receive an object keyed by ``SETTINGS_KEY``. The reusable app
     does not call this callback, so an embedding host retains ownership of its
     own context and logging configuration.
     """
-    settings = get_settings()
+    settings = get_settings(application_directory=application_directory)
     setup_logging(log_dir=settings.logging_directory)
     logger.info("Starting %s v%s", __app_name__, __version__)
     ctx.obj = {SETTINGS_KEY: settings}
