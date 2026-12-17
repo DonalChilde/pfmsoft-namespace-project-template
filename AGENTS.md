@@ -45,7 +45,7 @@ See the project overview for project-specific paths and architecture.
 
 ## Code Style
 
-- Python code should be documented using Google style docstrings.
+- Python code should be documented using Google style docstrings, markdown format.
 - Wrap docstrings at approximately 88 characters.
 - Docstrings should explain the purpose of a function when it is unclear.
 - Docstrings should be kept current after refactors.

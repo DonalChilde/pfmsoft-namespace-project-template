@@ -9,7 +9,12 @@ import typer
 from pfmsoft.example_project import __app_name__, __version__
 from pfmsoft.example_project.cli import app as main_app
 from pfmsoft.example_project.logging_config import setup_logging
-from pfmsoft.example_project.settings import SETTINGS_KEY, get_settings
+from pfmsoft.example_project.settings import (
+    SETTINGS_KEY,
+    SettingsError,
+    get_settings,
+    initialize_settings,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -47,8 +52,16 @@ def default_options(
     does not call this callback, so an embedding host retains ownership of its
     own context and logging configuration.
     """
-    settings = get_settings(application_directory=application_directory)
-    setup_logging(log_dir=settings.logging_directory)
+    try:
+        settings = get_settings(application_directory=application_directory)
+        settings = initialize_settings(settings)
+    except SettingsError as error:
+        typer.echo(f"Unable to initialize application settings: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    setup_logging(
+        log_dir=settings.logging_directory,
+        log_level=settings.log_level,
+    )
     logger.info("Starting %s v%s", __app_name__, __version__)
     ctx.obj = {SETTINGS_KEY: settings}
 

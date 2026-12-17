@@ -67,4 +67,4 @@ def test_print_settings_uses_standalone_application_directory(
     assert result.exit_code == 0
     assert result.stdout == f"{settings}\n"
     assert result.stderr == ""
-    setup_logging.assert_called_once_with(log_dir=directory / "logs")
+    setup_logging.assert_called_once_with(log_dir=directory / "logs", log_level="INFO")

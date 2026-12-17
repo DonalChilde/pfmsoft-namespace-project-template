@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 logger.addHandler(logging.NullHandler())
 
 
-def setup_logging(log_dir: Path) -> None:
+def setup_logging(*, log_dir: Path, log_level: str = "INFO") -> None:
     """Configure application logging handlers and formatters.
 
     Creates the target log directory when needed, then installs the default
@@ -26,11 +26,13 @@ def setup_logging(log_dir: Path) -> None:
 
     Args:
         log_dir: Directory where log files should be created.
+        log_level: Root logger threshold for configured application logging.
 
     Notes:
-        The configured root logger writes DEBUG-and-above messages to the info
-        rotating file, WARNING-and-above messages to the warning rotating
-        file, and CRITICAL-and-above messages to the console handler.
+        The root logger applies ``log_level`` before handler thresholds. The
+        handlers then write INFO-and-above messages to the info rotating file,
+        WARNING-and-above messages to the warning rotating file, and
+        CRITICAL-and-above messages to the console handler.
     """
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -118,7 +120,7 @@ def setup_logging(log_dir: Path) -> None:
         "loggers": {
             "": {
                 "handlers": ["rot_file_info", "rot_file_warn", "console"],
-                "level": "DEBUG",
+                "level": log_level,
             },
         },
     }

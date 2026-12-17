@@ -1,12 +1,39 @@
-# CLI application directory
+# Application configuration
 
 Pass `--application-directory PATH` before the command to select the directory
-for application data and logs. It is created if needed and overrides the
-environment or `.env` setting. Without the option, the configured default is used.
+for application data, logs, and user configuration.
+
+The standalone CLI resolves the application directory in this order:
+
+1. `--application-directory PATH`
+2. The `<APP_NAME>_APPLICATION_DIRECTORY` process environment value
+3. The same value in `.env`, then `.env.dev`, in the current directory
+4. The platform-specific application directory default
+
+No other user-configurable values are read from the environment. Application
+settings belong in `config.toml` in the selected application directory. The CLI
+creates both the directory and a default config file when they do not exist.
+Application code should call `get_settings()` to inspect and validate settings
+without filesystem changes, then explicitly call `initialize_settings(settings)`
+before starting application services.
 
 ```shell
 example --application-directory ./app-data format-json --from input.json
 ```
+
+The initial config demonstrates one user-configurable value:
+
+```toml
+log_level = "INFO"
+```
+
+Supported logging levels are `DEBUG`, `INFO`, `WARNING`, `ERROR`, and `CRITICAL`.
+Invalid TOML, unknown keys, and invalid values stop initialization with an error;
+the user's existing config is not replaced.
+
+Projects derived from this template should keep reusable TOML file helpers in the
+snippet module. App-specific schemas, defaults, validation, config-to-runtime
+mapping, and the inspection/initialization boundary belong in `settings.py`.
 
 Run `example --version` to display the installed version.
 

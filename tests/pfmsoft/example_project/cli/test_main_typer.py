@@ -69,7 +69,9 @@ def test_application_directory_initializes_settings_and_logging(
     assert observed_settings[0].application_directory == expected_directory
     assert observed_settings[0].logging_directory == expected_directory / "logs"
     assert (expected_directory / "logs").is_dir()
-    setup_logging.assert_called_once_with(log_dir=expected_directory / "logs")
+    setup_logging.assert_called_once_with(
+        log_dir=expected_directory / "logs", log_level="INFO"
+    )
 
 
 def test_application_directory_rejects_file(
@@ -91,4 +93,48 @@ def test_application_directory_rejects_file(
     assert "is a file" in result.stderr.lower()
     assert "No such option" not in result.stderr
     assert directory.read_text(encoding="utf-8") == "unchanged"
+    setup_logging.assert_not_called()
+
+
+def test_configured_log_level_initializes_logging(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Pass the TOML-configured logging level into logging initialization."""
+    directory = tmp_path / "application"
+    directory.mkdir()
+    (directory / "config.toml").write_text('log_level = "DEBUG"\n', encoding="utf-8")
+    setup_logging = Mock()
+    monkeypatch.setattr(main_typer, "setup_logging", setup_logging)
+
+    result = runner.invoke(
+        main_typer.app,
+        ["--application-directory", str(directory), "format-json"],
+        input="{}",
+    )
+
+    assert result.exit_code == 0, result.output
+    setup_logging.assert_called_once_with(log_dir=directory / "logs", log_level="DEBUG")
+
+
+def test_invalid_config_reports_cli_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Report invalid user configuration without initializing logging."""
+    directory = tmp_path / "application"
+    directory.mkdir()
+    config_content = 'log_level = "TRACE"\n'
+    (directory / "config.toml").write_text(config_content, encoding="utf-8")
+    setup_logging = Mock()
+    monkeypatch.setattr(main_typer, "setup_logging", setup_logging)
+
+    result = runner.invoke(
+        main_typer.app,
+        ["--application-directory", str(directory), "format-json"],
+        input="{}",
+    )
+
+    assert result.exit_code == 1
+    assert "Unable to initialize application settings" in result.stderr
+    assert "Invalid configuration" in result.stderr
+    assert (directory / "config.toml").read_text(encoding="utf-8") == config_content
     setup_logging.assert_not_called()
