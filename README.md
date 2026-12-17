@@ -41,6 +41,15 @@ changing settings.
 
 Run `example --version` to display the installed version.
 
+## User-Agent identity
+
+`settings.py` defines `HOST_IDENTITY` from the application metadata and builds
+`USER_AGENT` with the reusable User-Agent snippet. Projects that make HTTP
+requests can use `USER_AGENT` as a header or pass `HOST_IDENTITY` to
+`build_user_agent()` when composing an application-to-dependency identity chain.
+The primary host identity comes first in the chain. This example app does not
+make HTTP requests.
+
 ## CLI settings example
 
 The `print-settings` command demonstrates how to use `get_context_settings(ctx)`

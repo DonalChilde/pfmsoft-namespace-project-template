@@ -21,9 +21,15 @@ from pfmsoft.example_project.snippets.toml_config import (
     initialize_config,
     load_config,
 )
+from pfmsoft.example_project.snippets.user_agent import HostIdentity, build_user_agent
 
 # Typical application settings
-USER_AGENT = f"{__app_name__}/{__version__} ({__url__})"
+HOST_IDENTITY: HostIdentity = {
+    "product_name": __app_name__,
+    "version": __version__,
+    "contact": __url__,
+}
+USER_AGENT = build_user_agent([HOST_IDENTITY])
 APP_DOMAIN = f"{__app_name__}"
 APP_NAMESPACE = uuid5(NAMESPACE_DNS, __app_name__)
 ENV_PREFIX = __app_name__.replace(".", "_").replace("-", "_").upper() + "_"

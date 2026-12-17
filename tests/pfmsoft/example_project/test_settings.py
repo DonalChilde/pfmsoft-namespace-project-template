@@ -5,13 +5,28 @@ from pathlib import Path
 
 import pytest
 
+from pfmsoft.example_project import __app_name__, __url__, __version__
 from pfmsoft.example_project import settings as settings_module
 from pfmsoft.example_project.settings import (
     ENV_PREFIX,
+    HOST_IDENTITY,
+    USER_AGENT,
     SettingsError,
     get_settings,
     initialize_settings,
 )
+from pfmsoft.example_project.snippets.user_agent import build_user_agent
+
+
+def test_user_agent_and_host_identity_can_be_used_in_a_chain() -> None:
+    """Expose the application identity as a header and chain component."""
+    assert USER_AGENT == f"{__app_name__}/{__version__} ({__url__})"
+    assert (
+        build_user_agent(
+            [HOST_IDENTITY, {"product_name": "example-dependency", "version": "2.0"}]
+        )
+        == f"{USER_AGENT} example-dependency/2.0"
+    )
 
 
 def test_missing_config_uses_packaged_default_for_inspection_and_initialization(
