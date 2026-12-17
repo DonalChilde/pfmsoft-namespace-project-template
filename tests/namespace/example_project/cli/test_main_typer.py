@@ -29,7 +29,7 @@ def test_version_exits_without_initialization(
     result = runner.invoke(main_typer.app, args)
 
     assert result.exit_code == 0
-    assert result.stdout == f"{main_typer.__version__}\n"
+    assert result.stdout == (f"{main_typer.__app_name__} {main_typer.__version__}\n")
     assert result.stderr == ""
     get_settings_mock.assert_not_called()
     setup_logging.assert_not_called()
