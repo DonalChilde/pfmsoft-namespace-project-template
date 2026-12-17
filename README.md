@@ -4,7 +4,8 @@ This repository is a starting point for Python projects that use namespace
 packages. It provides a small working application alongside examples of
 configuration, command-line interfaces, logging, and reusable utility snippets.
 The package and command names are examples; adapt them and the project metadata
-when creating a new project.
+when creating a new project. Follow the
+[new project setup checklist](dev/docs/project-setup.md) to make those changes.
 
 The application package is `pfmsoft.example_project`, and the standalone CLI is
 `example`. The project requires Python 3.15 or newer.
