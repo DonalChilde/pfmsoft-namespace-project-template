@@ -46,8 +46,9 @@ coverage:
 # Run ruff check
 ruff:
     @echo "Running ruff check..."
-    ruff check src/ tests/
-
+    ruff check
+    ruff format --check
+    
 # Run before PR
 ci: coverage ruff
     
