@@ -4,29 +4,8 @@
 <!-- Release Instructions
     - Change `Unreleased` to the release tag version.
     - Change the formerly unreleased compare address to the values for `compare/_PREVIOUS_TAG_..._RELEASE_TAG_`.
-    - Copy and paste insert the [Unreleased] template to be the first changelog entry.
+    - Copy and paste insert the [Unreleased] fragment to be the first changelog entry.
     - Update the _PREVIOUS_TAG_ value for the new Unreleased entry.
--->
-
-<!-- [Unreleased] template - do not update
-
-## [Unreleased](https://github.com/DonalChilde/_PROJECT_NAME_/compare/_PREVIOUS_TAG_...dev) _RELEASE_DATE_ISO_
-
-### Whats Changed in UNRELEASED
-
-_Overview of the changes_
-
-### Added
-
-### Changed
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 -->
 
 <!-- changelog-begin -->
