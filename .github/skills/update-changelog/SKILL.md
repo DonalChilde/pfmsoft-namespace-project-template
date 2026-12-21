@@ -23,7 +23,7 @@ its scope. If the user asks only for a review, report findings without editing.
    documentation to verify what actually changed; commit messages and plans alone
    are not proof of behavior.
 
-## Update Unreleased
+## Update Unreleased Section Only
 
 - Record meaningful user-facing changes only, such as changes to supported
   features, public APIs, CLI behavior, compatibility, or installation. Exclude
